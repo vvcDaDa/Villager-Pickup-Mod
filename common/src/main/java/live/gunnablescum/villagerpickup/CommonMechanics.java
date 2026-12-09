@@ -51,12 +51,14 @@ public class CommonMechanics {
 
         if(spawnEgg == null) return InteractionResult.PASS; // There isn't a Villager Spawn Egg sometimes for some reason.
 
-        if(player.getInventory().getFreeSlot() != 1) player.getInventory().add(spawnEgg);
-        #if MC_26_3 || MC_26_4
-        else player.drop(spawnEgg, true, Prediction.SERVER_ONLY);
-        #else
-        else player.drop(spawnEgg, true);
-        #endif
+        // Put the egg straight into the inventory; only drop it if it doesn't fit (add() leaves the remainder in the stack).
+        if(!player.getInventory().add(spawnEgg) && !spawnEgg.isEmpty()) {
+            #if MC_26_3 || MC_26_4
+            player.drop(spawnEgg, true, Prediction.SERVER_ONLY);
+            #else
+            player.drop(spawnEgg, true);
+            #endif
+        }
         return InteractionResult.SUCCESS;
     }
 
