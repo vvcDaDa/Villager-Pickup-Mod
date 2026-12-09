@@ -1,8 +1,8 @@
 plugins {
     // see https://fabricmc.net/develop/ for new versions
-    id 'fabric-loom' version '1.17-SNAPSHOT' apply false
+    id 'fabric-loom' version '1.19.7' apply false
     // see https://projects.neoforged.net/neoforged/moddevgradle for new versions
-    id 'net.neoforged.moddev' version '2.0.144' apply false
+    id 'net.neoforged.moddev' version '2.0.150' apply false
     // see https://github.com/PacifistMC/Forgix/releases for new versions
     id 'io.github.pacifistmc.forgix' version '2.0.0' apply false
 }
@@ -12,7 +12,7 @@ import java.util.Properties
 ext.manifoldVersion = '2026.1.11'
 
 def selectedMinecraft = providers.gradleProperty('minecraft')
-    .orElse(providers.provider { '26.1' })
+    .orElse(providers.provider { '26.4' })
     .get()
     .trim()
 
@@ -20,7 +20,7 @@ if (!selectedMinecraft) {
     throw new GradleException('No Minecraft target selected.')
 }
 
-if (selectedMinecraft != '26.3') {
+if (!(selectedMinecraft in ['26.3', '26.4'])) {
     apply plugin: 'io.github.pacifistmc.forgix'
     forgix {
         autoRun = true // Merges Loaders, NOT versions
