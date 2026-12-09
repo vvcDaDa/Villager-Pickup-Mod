@@ -26,10 +26,10 @@ Due to the way this mod is coded, it works with all modded villagers by default 
 
 ### Updated to 26.4
 
-The source now targets Minecraft 26.4 by default (Fabric and NeoForge). Build it with:
+The source now targets Minecraft 26.4 by default (Fabric only; NeoForge is not updated for 26.4 yet). Build it with:
 
 ```bash
-./gradlew :fabric:build :neoforge:build -Pminecraft=26.4
+./gradlew :fabric:build -Pminecraft=26.4
 ```
 
 Building requires JDK 25.

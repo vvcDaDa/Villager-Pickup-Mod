@@ -1,12 +1,7 @@
 name: Release Fabric 26.4
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - RELEASE_NOTES_FABRIC_26_4.md
-      - .github/workflows/release-fabric-26.4.yml
+  workflow_dispatch:
 
 permissions:
   contents: write
