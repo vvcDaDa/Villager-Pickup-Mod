@@ -24,6 +24,18 @@ Due to the way this mod is coded, it works with all modded villagers by default 
 2. Place the downloaded mod file into the `mods` folder of your Minecraft server.
 3. Restart the server to apply the changes.
 
+### Updated to 26.4
+
+The source now targets Minecraft 26.4 by default (Fabric only; NeoForge is not updated for 26.4 yet). Build it with:
+
+```bash
+./gradlew :fabric:build -Pminecraft=26.4
+```
+
+Building requires JDK 25.
+
+The 26.4 port was contributed by [vvcDaDa](https://github.com/vvcDaDa) with assistance from [Claude](https://claude.ai/code). The original author and maintainer credits remain in the mod metadata.
+
 ### Updated to 26.3
 
 Download the Fabric and NeoForge 26.3 JAR from [the combined 26.3 release](https://github.com/vvcDaDa/Villager-Pickup-Mod/releases/tag/v1.4-26.3).

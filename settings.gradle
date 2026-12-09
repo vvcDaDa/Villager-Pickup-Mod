@@ -48,4 +48,6 @@ plugins {
 rootProject.name = 'Villager-Pickup-Mod'
 include('common')
 include('fabric')
-include('neoforge')
+if (providers.gradleProperty('minecraft').orElse('26.4').get().trim() != '26.4') {
+    include('neoforge')
+}

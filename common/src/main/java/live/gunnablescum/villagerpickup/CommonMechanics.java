@@ -5,7 +5,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.util.ProblemReporter;
-#if MC_26_3
+#if MC_26_3 || MC_26_4
 import net.minecraft.util.Prediction;
 #endif
 import net.minecraft.world.InteractionHand;
@@ -25,7 +25,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.TagValueOutput;
 #if MC_26_1
 import net.minecraft.world.entity.EntityType;
-#elif MC_26_2 || MC_26_3
+#elif MC_26_2 || MC_26_3 || MC_26_4
 import net.minecraft.world.entity.EntityTypes;
 #endif
 
@@ -39,7 +39,7 @@ public class CommonMechanics {
 
         #if MC_26_1
         if(entity.getType() != EntityType.VILLAGER) return InteractionResult.PASS; // Don't do anything if it's not a villager.
-        #elif MC_26_2 || MC_26_3
+        #elif MC_26_2 || MC_26_3 || MC_26_4
         if(entity.getType() != EntityTypes.VILLAGER) return InteractionResult.PASS; // Don't do anything if it's not a villager.
         #endif
 
@@ -52,7 +52,7 @@ public class CommonMechanics {
         if(spawnEgg == null) return InteractionResult.PASS; // There isn't a Villager Spawn Egg sometimes for some reason.
 
         if(player.getInventory().getFreeSlot() != 1) player.getInventory().add(spawnEgg);
-        #if MC_26_3
+        #if MC_26_3 || MC_26_4
         else player.drop(spawnEgg, true, Prediction.SERVER_ONLY);
         #else
         else player.drop(spawnEgg, true);
@@ -77,7 +77,7 @@ public class CommonMechanics {
         #if MC_26_1
         nbt.putString("id", EntityType.VILLAGER.getDescriptionId());
         Optional<Holder<Item>> spawnEgg = SpawnEggItem.byId(EntityType.VILLAGER);
-        #elif MC_26_2 || MC_26_3
+        #elif MC_26_2 || MC_26_3 || MC_26_4
         nbt.putString("id", EntityTypes.VILLAGER.getDescriptionId());
         Optional<Holder<Item>> spawnEgg = SpawnEggItem.byId(EntityTypes.VILLAGER);
         #endif
@@ -91,7 +91,7 @@ public class CommonMechanics {
         DataComponentPatch.Builder changes = DataComponentPatch.builder()
                 #if MC_26_1
                 .set(DataComponents.ENTITY_DATA, TypedEntityData.of(EntityType.VILLAGER, nbt.buildResult()))
-                #elif MC_26_2 || MC_26_3
+                #elif MC_26_2 || MC_26_3 || MC_26_4
                         .set(DataComponents.ENTITY_DATA, TypedEntityData.of(EntityTypes.VILLAGER, nbt.buildResult()))
                 #endif
                 .set(DataComponents.LORE, loreData);
